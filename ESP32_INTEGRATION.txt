@@ -1,0 +1,18 @@
+ESP32 INTEGRATION NOTES
+=======================
+
+The Android app targets the ESP32 firmware endpoints already used in the supplied sketch:
+  /distance
+  /cmd?c=F|B|L|R|S|SERVO_LEFT|SERVO_CENTER|SERVO_RIGHT
+  /mode?m=auto|manual
+  /speed?val=...
+  /buzzer?on=...
+  /vision?detected=0|1&class=...
+
+IMPORTANT: Ensure handleVision() calls server.send(200, "text/plain", "OK") and
+that the loop expires stale vision detections. Do not let a stale camera signal
+keep the robot blocked indefinitely. The Android camera analyzer sends a detection
+only when a centered object is found and sends clear when no candidate remains.
+
+The app uses cleartext HTTP to 192.168.4.1, so the manifest explicitly enables
+android:usesCleartextTraffic="true".
